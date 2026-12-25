@@ -1,0 +1,9 @@
+{
+  "meta": { "id": "c03c8244-8ea5-4c5d-b05d-b9d068b0ca52", "title": "Weight shift" },
+  "sport": "basketball",
+  "court": { "court_profile": "fiba", "type": "half_court", "drill_focus": "neutral" },
+  "entities": [{ "type": "offense", "nr": 1, "x": 0, "y": 4 }],
+  "actions": [
+    { "id": "shift", "type": "move", "player": "offense_1", "moves": [{ "variant": "weight_shift" }] }
+  ]
+}

@@ -44,7 +44,7 @@
     "test:manifest": "node --test test/versions-manifest.test.mjs",
     "test:frameless": "node --test test/frameless-*.test.mjs",
     "test:registry": "node --test test/court-contract.test.mjs test/not-applicable-positions.test.mjs",
-    "test": "npm run validate && npm run test:invalid && npm run test:positions && npm run test:sport && npm run test:version && npm run test:manifest && npm run test:frameless && npm run test:registry"
+    "test": "npm run validate && node --test test/examples.test.mjs && npm run test:invalid && npm run test:positions && npm run test:sport && npm run test:version && npm run test:manifest && npm run test:frameless && npm run test:registry"
   },
   "devDependencies": {
     "ajv": "^8.20.0",
