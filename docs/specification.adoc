@@ -462,8 +462,16 @@ direction from nearby players. When `rotation` is absent it defaults to `0°`
 
 ==== Balls
 
-Balls are no longer entities. They live in the top-level `balls` array and each
-holds exactly one lifecycle state:
+The top-level `balls` array is optional. Readers MUST interpret an omitted
+`balls` field exactly like `"balls": []`. Both mean the drill starts with zero
+balls. Use `"balls": []` in examples of ball-free drills such as footwork.
+An explicit `null` is invalid.
+
+A ball-dependent action MUST resolve to a ball. For example, a pass can omit
+`ball_id` when possession identifies the ball. If no ball resolves, the action
+is invalid. Readers MUST NOT create a ball to satisfy the action.
+
+Balls are separate from entities. Each ball holds exactly one lifecycle state:
 
 [cols="1,3", options="header"]
 |===
@@ -1215,12 +1223,13 @@ skinparam classBackgroundColor #f8f8f8
 skinparam classBorderColor #aaaaaa
 
 class Drill {
+  +sport: String
   +meta: Meta
   +court: Court
   +entities: Entity[]
-  +balls: Ball[]
   +actions: (Action|Branch)[]
   --
+  +balls: Ball[]?
   +color_scheme: ColorScheme?
   +named_positions: NamedPositions?
   +areas: Area[]?
@@ -1314,14 +1323,17 @@ Action *-- Trigger
 
 ==== Top-Level Fields
 
+Every document must include `meta`, `sport`, `court`, `entities`, and `actions`.
+
 [cols="1,1,3", options="header"]
 |===
 | Field | Required | Description
 
+| `sport`           | yes | Sport identifier.
 | `meta`            | yes | Drill metadata (id, title, author, tags, etc.).
 | `court`           | yes | Court profile, court type, drill focus.
 | `entities`        | yes | Non-ball entities: offense, defense, coach, cones, stations.
-| `balls`           | yes | Array of balls; each ball has `id` + one of `carried_by`, `at`, or `dead`.
+| `balls`           | no  | Initial balls (defaults to an empty array, see <<Balls>>); each ball has `id` + one of `carried_by`, `at`, or `dead`.
 | `actions`         | yes | Flat, ordered sequence of actions and branch containers.
 | `color_scheme`    | no  | Override FIBA default color roles.
 | `named_positions` | no  | Custom named court positions.
