@@ -3,12 +3,16 @@ name: Validate OCF Examples
 on:
   push:
     paths:
+      - 'README.md'
+      - 'test/**'
       - 'schema/**'
       - 'examples/**'
       - 'scripts/**'
       - 'package.json'
   pull_request:
     paths:
+      - 'README.md'
+      - 'test/**'
       - 'schema/**'
       - 'examples/**'
       - 'scripts/**'
