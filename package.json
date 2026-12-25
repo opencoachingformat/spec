@@ -42,9 +42,10 @@
     "test:sport": "node --test test/sport-branches.test.mjs",
     "test:version": "node --test test/schema-version.test.mjs",
     "test:manifest": "node --test test/versions-manifest.test.mjs",
-    "test": "npm run validate && npm run test:invalid && npm run test:positions && npm run test:sport && npm run test:version && npm run test:manifest"
+    "test": "npm run validate && node --test test/examples.test.mjs && npm run test:invalid && npm run test:positions && npm run test:sport && npm run test:version && npm run test:manifest"
   },
   "devDependencies": {
+    "ajv": "^8.20.0",
     "ajv-cli": "^5.0.0",
     "ajv-formats": "^3.0.1"
   }
